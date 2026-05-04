@@ -17,8 +17,8 @@ class LoginController extends Controller
     public function authenticateBackend(Request $request)
     {
         $credentials = $request->validate([
-            'email' => 'admin@email.com',
-            'password' => 'admin123',
+            'email' => 'required|email',
+            'password' => 'required'
         ]);
 
         if (Auth::attempt($credentials)) {
